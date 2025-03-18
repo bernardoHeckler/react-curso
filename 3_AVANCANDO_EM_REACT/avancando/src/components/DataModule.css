@@ -1,0 +1,18 @@
+.errou:hover{
+    background-color: red;
+}
+.acertou:hover{
+    background-color: green;
+    transition: 0s;
+}
+.acertou{
+    transition: 1.5s;
+}
+.pergunta{
+    background-color: #cdcdcd;
+    color: #000;
+    border-radius: 20px;
+}
+h4{
+    color: greenyellow;
+}
