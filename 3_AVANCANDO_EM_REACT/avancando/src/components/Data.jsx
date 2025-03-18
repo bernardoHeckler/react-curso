@@ -11,15 +11,31 @@ const Data = () => {
     const [resultado, setResultado] = useState('X'); // resultado padrão!
     const name = "Bernardo"
 
+    const acertou = () => {
+        if (resultado === 'X') {
+            return null
+        }
+        if (resultado === 25) {
+            return <p className='acertou'>{name} Acertou!</p>
+        }
+        else {
+            return <p className='errou'>{name} Errou!</p>
+        }
+    }
+
     return (
         <div>
-            <div style={{ border: "1px solid black", margin: '0 400px', padding: '50px', background: 'gray', borderRadius: '32px'}}>
+            <div className='questao' style={{ border: "1px solid black", margin: '0 400px', padding: '50px', background: 'gray', borderRadius: '32px' }}>
                 <h4>Questão:</h4>
-                <p className='pergunta'>{name} sabe que o resultado de 50 - 30 = {resultado}</p>
+                <p className='pergunta'>{name} está confuso e lhe deu 3 opções de respostas, por acaso você sabe qual o resultado correto?</p>
+                <p className='pergunta'>5² = {resultado}</p>
                 <h5>Qual o valor correto?</h5>
-                <button className='errou' onClick={() => setResultado('10')}>A) 10</button>
-                <button className='acertou' onClick={() => setResultado('20')}>B) 20</button>
-                <button className='errou' onClick={() => setResultado('80')}>C) 80</button>
+                <div className='opcoes'>
+                    <button onClick={() => setResultado('75 (não faz sentido)')}>A) 75</button>
+                    <button onClick={() => setResultado(25)}>B) 25</button>
+                    <button onClick={() => setResultado('45 ( tbm, não faz sentido)')}>C) 45</button>
+                </div>
+                {acertou()}
             </div>
 
 
