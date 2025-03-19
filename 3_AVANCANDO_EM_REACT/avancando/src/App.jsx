@@ -35,11 +35,26 @@ import Container from './components/Container'
 // 14 - função em prop
 import ExecutionFunction from './components/ExecutionFunction'
 
+
+// 15 - state lift
+import { useState } from 'react'
+import Message from './components/Message'
+import ChangeMessage from './components/ChangeMessage'
+
+
 function App() {
+
+  // 14 - função em prop
   function showMessage(){
     console.log("Evento do Componente Pai")
-  }
+  };
 
+
+  // 15 - state lift
+  const [message, setMessage] = useState('')
+  const handleMessage = (msg) => (
+    setMessage(msg)
+  );
 
   return (
     <>
@@ -81,7 +96,8 @@ function App() {
       </Container>
       {/* 14 - função em prop */}
       <ExecutionFunction myFunction={showMessage} />
-
+      <Message msg={message} />
+      <ChangeMessage handleMessage={handleMessage}/>
     </>
   )
 }
