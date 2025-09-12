@@ -1,82 +1,77 @@
-import './App.css'
+import "./App.css";
 
 // 2 - imagem em assets
-import night from './assets/night.jpg'
-
-import ConditionalRender from './components/ConditionalRender'
+import night from "./assets/night.jpg";
 
 // 3 - useState
+import Data from "./components/Data";
 
-import Data from './components/Data'
+// 4 - render de lista
+import ListRender from "./components/ListRender";
 
-// 4 - rendereização de lista
-
-import ListRender from './components/ListRender'
+// 7 - renderizacao condicional
+import ConditionalRender from "./components/ConditionalRender";
 
 // 8 - props
-import ShowUserName from './components/ShowUserName'
+import ShowUserName from "./components/ShowUserName";
+import CarDetails from "./components/CarDetails";
 
-// 9 - desestruturando props
-import CarDetails from './components/CarDetails'
-
-// 11 - rederização de listas com componente
+// 11 - renderizacao de lista
 const cars = [
-  { id: 1, brand: 'Ferrari', color: 'Amarelo', km: 0 },
-  { id: 2, brand: 'BYD', color: 'branco', km: 19050 },
-  { id: 3, brand: 'Renault', color: 'rosa', km: 6000 }
+  { id: 1, brand: "Ferrari", color: "Amarelo", km: 0 },
+  { id: 2, brand: "KIA", color: "Branco", km: 200000 },
+  { id: 3, brand: "Renault", color: "Azul", km: 32000 },
 ];
 
 // 12 - fragments
-import Fragment from './components/Fragment'
+import Fragment from "./components/Fragment";
 
-// 13 - children
-import Container from './components/Container'
+// 13 - children prop
+import Container from "./components/Container";
 
-// 14 - função em prop
-import ExecutionFunction from './components/ExecutionFunction'
-
+// 14 - funcao em prop
+import ExecuteFunction from "./components/ExecuteFunction";
 
 // 15 - state lift
-import { useState } from 'react'
-import Message from './components/Message'
-import ChangeMessage from './components/ChangeMessage'
+import { useState } from "react";
 
+import MessageState from "./components/MessageState";
+import ChangeMessageState from "./components/ChangeMessageState";
 
 function App() {
-
-  // 14 - função em prop
-  function showMessage(){
-    console.log("Evento do Componente Pai")
-  };
-
+  // 14 - funcao em prop
+  function showMessage() {
+    console.log("Evento do componente pai");
+  }
 
   // 15 - state lift
-  const [message, setMessage] = useState('')
-  const handleMessage = (msg) => (
-    setMessage(msg)
-  );
+  const [message, setMessage] = useState();
+
+  const handleMessage = (msg) => {
+    setMessage(msg);
+  };
 
   return (
-    <>
+    <div className="App" style={{ paddingBottom: "500px" }}>
       <h1>Avançando em React</h1>
-      {/* 1 - imagem em public */}
-      <img src="/img.jpg" alt="Alguma Imagem" />
-      {/* 2 - imagem em assests */}
-      <img src={night} alt="Outra Imagem" />
+      {/* 1 - Imagem em public */}
+      <img src="/img.jpg" alt="Alguma imagem" />
+      {/* 2 - Imagem em assets */}
+      <img src={night} alt="Outra imagem" />
       {/* 3 - useState */}
       <Data />
-      {/* 4 - listRender */}
+      {/* 4 - render de lista */}
       <ListRender />
       {/* 7 - render condicional */}
       <ConditionalRender />
       {/* 8 - props */}
-      <ShowUserName name="bernardo" />
-      {/* 9 - desestruturando props */}
-      <CarDetails brand='VW' km={999} color='Vermelho' />
-      {/* 10 - reaproveitamento de componentes */} 
-      <CarDetails brand='Fiat' km={12345} color='Prata' />
-      <CarDetails brand='Chevrolet' km={18000} color='Preto' />
-      {/* 11 - renderização de lista com componente */}
+      <ShowUserName name="Matheus" />
+      {/* 9 - destructuring em props */}
+      <CarDetails brand="VW" km={99999} color="Vermelho" />
+      {/* 10 - reaproveitamento de componentes */}
+      <CarDetails brand="VW" color="Vermelho" km={535} />
+      <CarDetails brand="Fiat" color="Branco" km={0} />
+      {/* 11 - renderizacao de lista */}
       {cars.map((car) => (
         <CarDetails
           key={car.id}
@@ -85,21 +80,24 @@ function App() {
           km={car.km}
         />
       ))}
-      {/* 12 - fragments */}
-      <Fragment/>
-      {/* 13 - children */}
+      {/* 12 - Fragments */}
+      <Fragment />
+      {/* 13 - children prop */}
+      <Container>
+        <p>Eu sou do componente superior</p>
+      </Container>
       <Container>
         <div>
-          <h2>Teste</h2>
-          <p>Meu componente</p>
+          <p>Eu também</p>
         </div>
       </Container>
-      {/* 14 - função em prop */}
-      <ExecutionFunction myFunction={showMessage} />
-      <Message msg={message} />
-      <ChangeMessage handleMessage={handleMessage}/>
-    </>
-  )
+      {/* 14 - funcao em prop */}
+      <ExecuteFunction myFunction={showMessage} />
+      {/* 15 - state lift */}
+      <MessageState msg={message} />
+      <ChangeMessageState handleMessage={handleMessage} />
+    </div>
+  );
 }
 
-export default App
+export default App;

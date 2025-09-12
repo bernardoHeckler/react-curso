@@ -1,13 +1,9 @@
-import React from 'react'
-
 const ShowUserName = (props) => {
   return (
     <div>
-      <div>
-        <h2>O nome do Usuário é: {props.name} </h2>
-      </div>
+      <h2>O nome do usuário é: {props.name}</h2>
     </div>
-  )
-}
+  );
+};
 
-export default ShowUserName
+export default ShowUserName;

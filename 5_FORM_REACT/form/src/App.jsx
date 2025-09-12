@@ -3,10 +3,10 @@ import MyForm from "./components/MyForm";
 
 function App() {
   return (
-    <>
-      <h1>Meu Formulário</h1>
-      <MyForm userName="berna" userEmail="bernaheckler1@gmail.com" />
-    </>
+    <div className="App">
+      <h1>Form em React</h1>
+      <MyForm userName={"Matheus"} userEmail={"matheus@gmail.com"} />
+    </div>
   );
 }
 
